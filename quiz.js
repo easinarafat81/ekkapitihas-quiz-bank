@@ -28,15 +28,15 @@
     st.id = 'ekkap-quiz-style';
     st.textContent =
       '.ekkap-quiz{font-family:inherit;max-width:640px;margin:1em auto;padding:20px;border:1px solid #d8cfc0;border-radius:12px;background:#fffaf0;color:#2b2118}' +
-      '.ekkap-quiz h3{margin:0 0 4px;font-size:1.25em}' +
+      '.ekkap-quiz h3{margin:0 0 4px;font-size:1.25em;color:#2b2118}' +
       '.ekkap-quiz .ek-meta{opacity:.75;font-size:.9em;margin-bottom:14px}' +
       '.ekkap-quiz .ek-q{font-size:1.1em;font-weight:600;margin:10px 0 14px}' +
-      '.ekkap-quiz button{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 14px;border:1px solid #c9b896;border-radius:9px;background:#fff;cursor:pointer;font:inherit}' +
+      '.ekkap-quiz button{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 14px;border:1px solid #c9b896;border-radius:9px;background:#fff;color:#2b2118!important;cursor:pointer;font:inherit}' +
       '.ekkap-quiz button:hover:not(:disabled){background:#f3e8d2}' +
-      '.ekkap-quiz button:disabled{cursor:default;opacity:.92}' +
+      '.ekkap-quiz button:disabled{cursor:default;opacity:1;color:#2b2118!important;-webkit-text-fill-color:#2b2118}' +
       '.ekkap-quiz .ek-right{background:#dff2d8!important;border-color:#5a9e4b}' +
       '.ekkap-quiz .ek-wrong{background:#f9dcdc!important;border-color:#c0504d}' +
-      '.ekkap-quiz .ek-next{width:auto;background:#6b4a2b;color:#fff;border-color:#6b4a2b;text-align:center}' +
+      '.ekkap-quiz .ek-next{width:auto;background:#6b4a2b;color:#fff!important;-webkit-text-fill-color:#fff;border-color:#6b4a2b;text-align:center}' +
       '.ekkap-quiz .ek-note{margin:12px 0;line-height:1.6}';
     document.head.appendChild(st);
   }
