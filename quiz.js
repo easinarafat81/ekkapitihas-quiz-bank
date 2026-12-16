@@ -758,7 +758,7 @@
       bn(state.records.length) + ' (' + bn(pct) + '%) · ⭐ ' + bn(state.points) +
       ' পয়েন্ট\nবিভাগ: ' + catLabel + ' · মোড: ' +
       (settings.mode === 'exam' ? 'পরীক্ষা' : 'অনুশীলন') +
-      '\nখেলুন: https://ekkapitihas.blogspot.com/p/blog-page_16.html';
+      '\nখেলুন: https://ekkapitihas.blogspot.com/p/quiz.html';
   }
   function copyResult(root, settings, state, pct, catLabel) {
     var text = resultText(settings, state, pct, catLabel);
@@ -830,7 +830,7 @@
     ctx.fillText('বিভাগ: ' + catLabel + ' · ' +
       (settings.mode === 'exam' ? 'পরীক্ষা' : 'অনুশীলন') + ' মোড', 560, 495);
     ctx.font = '26px Georgia, serif';
-    ctx.fillText('ekkapitihas.blogspot.com/p/blog-page_16.html', 560, 548);
+    ctx.fillText('ekkapitihas.blogspot.com/p/quiz.html', 560, 548);
     canvas.toBlob(function (blob) {
       if (blob) downloadBlob(blob, 'ekkap-quiz-card-' + stamp() + '.png');
     }, 'image/png');
@@ -868,7 +868,7 @@
       ' (' + bn(pct) + '%)</b> · ⭐ ' + bn(state.points) + ' পয়েন্ট · 🔥 সেরা ধারা: ' +
       bn(state.bestStreak) + ' · মোট সময়: ' + fmtTime(elapsed) + '</p>' +
       rows +
-      '<p class="meta">উৎস: <a href="https://ekkapitihas.blogspot.com/p/blog-page_16.html">এক কাপ ইতিহাস — কুইজ</a>' +
+      '<p class="meta">উৎস: <a href="https://ekkapitihas.blogspot.com/p/quiz.html">এক কাপ ইতিহাস — কুইজ</a>' +
       ' · প্রশ্ন ব্যাংক: github.com/easinarafat81/ekkapitihas-quiz-bank · widget v' + VERSION + '</p>' +
       '</body></html>';
     downloadBlob(new Blob([html], { type: 'text/html;charset=utf-8' }),
