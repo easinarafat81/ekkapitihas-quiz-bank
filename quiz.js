@@ -67,7 +67,7 @@
       '.ekkap-quiz .ek-right{background:var(--ek-right-bg)!important;border-color:var(--ek-right-border)}' +
       '.ekkap-quiz .ek-wrong{background:var(--ek-wrong-bg)!important;border-color:var(--ek-wrong-border)}' +
       '.ekkap-quiz .ek-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}' +
-      '.ekkap-quiz .ek-btn{width:auto;background:var(--ek-accent);color:var(--ek-accent-ink)!important;-webkit-text-fill-color:var(--ek-accent-ink);border-color:var(--ek-accent);text-align:center;font-weight:700}' +
+      '.ekkap-quiz .ek-btn{width:auto;background:var(--ek-accent)!important;color:var(--ek-accent-ink)!important;-webkit-text-fill-color:var(--ek-accent-ink);border-color:var(--ek-accent);text-align:center;font-weight:700}' +
       '.ekkap-quiz .ek-btn-ghost{width:auto;background:transparent;text-align:center}' +
       '.ekkap-quiz .ek-note{margin:12px 0;line-height:1.6}' +
       '.ekkap-quiz .ek-stats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}' +
