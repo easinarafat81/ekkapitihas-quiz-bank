@@ -1,4 +1,4 @@
-/* এক কাপ ইতিহাস — history quiz widget v3.1.0 (premium archive edition)
+/* প্রত্নালাপ — history quiz widget v3.1.0 (premium archive edition)
    Archive / manuscript / old-paper design. Features: category, count,
    difficulty, mode (practice|exam), per-question timer, points + time
    bonus, streaks, lifelines (50:50, +15s), daily challenge (seeded),
@@ -11,7 +11,7 @@
 
    Usage (in a post/page, not in the theme):
      <div id="ekkap-quiz" data-count="10" data-mode="practice" data-timer="30"></div>
-     <script src="https://cdn.jsdelivr.net/gh/easinarafat81/ekkapitihas-quiz-bank@main/quiz.js" defer></script>
+     <script src="https://cdn.jsdelivr.net/gh/easinarafat81/pratnalap-quiz-bank@main/quiz.js" defer></script>
    Optional: data-category, data-difficulty (easy|medium|hard),
    data-autostart="true", data-bank-url="...".
 
@@ -26,7 +26,7 @@
 */
 (function () {
   'use strict';
-  var BANK_URL = 'https://cdn.jsdelivr.net/gh/easinarafat81/ekkapitihas-quiz-bank@main/questions.json';
+  var BANK_URL = 'https://cdn.jsdelivr.net/gh/easinarafat81/pratnalap-quiz-bank@main/questions.json';
   var VERSION = '3.1.0';
   var LETTERS = ['ক', 'খ', 'গ', 'ঘ'];
   var ACHIEVEMENTS = {
@@ -189,8 +189,8 @@
     root.classList.toggle('ek-font-lg', !!prefs.fontLg);
   }
   function headerHTML() {
-    return '<div class="ek-seal">এক কাপ<br>ইতিহাস<br>আর্কাইভ</div>' +
-      '<div class="ek-head"><h3>☕ এক কাপ ইতিহাস কুইজ</h3>' +
+    return '<div class="ek-seal">প্রত্নালাপ<br>ইতিহাস<br>আর্কাইভ</div>' +
+      '<div class="ek-head"><h3>☕ প্রত্নালাপ কুইজ</h3>' +
       '<div class="ek-orn">❦ ─── ❦</div>' +
       '<div class="ek-catalog">Archive · Manuscript Quiz · Est. ২০২৬</div></div>' +
       '<div class="ek-tools">' +
@@ -668,7 +668,7 @@
         (unlocked.length ? '<div class="ek-note">🎖️ নতুন অর্জন: ' + unlocked.map(function (id) {
           return ACHIEVEMENTS[id].icon + ' ' + esc(ACHIEVEMENTS[id].label);
         }).join(' · ') + '</div>' : '') +
-        '<div class="ek-catalog">— এক কাপ ইতিহাস আর্কাইভ</div></div>' +
+        '<div class="ek-catalog">— প্রত্নালাপ আর্কাইভ</div></div>' +
         '<div class="ek-stats">' +
         '<span class="ek-stat">বিভাগ: ' + esc(catLabel) + '</span>' +
         '<span class="ek-stat">মোড: ' + (settings.mode === 'exam' ? 'পরীক্ষা' : 'অনুশীলন') + '</span>' +
@@ -754,7 +754,7 @@
   }
 
   function resultText(settings, state, pct, catLabel) {
-    return '☕ এক কাপ ইতিহাস কুইজ\nস্কোর: ' + bn(state.score) + '/' +
+    return '☕ প্রত্নালাপ কুইজ\nস্কোর: ' + bn(state.score) + '/' +
       bn(state.records.length) + ' (' + bn(pct) + '%) · ⭐ ' + bn(state.points) +
       ' পয়েন্ট\nবিভাগ: ' + catLabel + ' · মোড: ' +
       (settings.mode === 'exam' ? 'পরীক্ষা' : 'অনুশীলন') +
@@ -818,7 +818,7 @@
     ctx.fillText('ইতিহাস', 1020, 172);
     ctx.fillStyle = '#2b2118';
     ctx.font = 'bold 58px Georgia, serif';
-    ctx.fillText('☕ এক কাপ ইতিহাস কুইজ', 560, 150);
+    ctx.fillText('☕ প্রত্নালাপ কুইজ', 560, 150);
     ctx.fillStyle = '#b08d57'; ctx.font = '34px Georgia, serif';
     ctx.fillText('❦ ─── ❦', 560, 205);
     ctx.fillStyle = '#2b2118'; ctx.font = 'bold 120px Georgia, serif';
@@ -852,14 +852,14 @@
         esc(r.question.difficulty || '') + ' · সময়: ' + bn(r.seconds) + ' সেকেন্ড</p></div>';
     }).join('');
     var html = '<!doctype html>\n<html lang="bn"><head><meta charset="utf-8">' +
-      '<title>এক কাপ ইতিহাস কুইজ — রিপোর্ট</title><style>' +
+      '<title>প্রত্নালাপ কুইজ — রিপোর্ট</title><style>' +
       'body{font-family:Georgia,serif;max-width:760px;margin:24px auto;padding:28px;color:#2b2118;line-height:1.65;border:3px double #b08d57;border-radius:8px 20px 8px 20px;' +
       'background:radial-gradient(ellipse at 18% 8%,rgba(146,104,47,.18),transparent 55%),repeating-linear-gradient(0deg,rgba(120,85,40,.05) 0 1px,transparent 1px 28px),linear-gradient(160deg,#fbf3dd,#ecd9ae)}' +
       'h1{font-size:1.5em;text-align:center}.meta{color:#7a6248;font-size:.9em}' +
       '.q{background:rgba(255,252,244,.88);border:1px solid #c9b896;border-left:5px solid #b08d57;border-radius:6px 14px 6px 14px;padding:12px 16px;margin:12px 0}' +
       '.right{border-left-color:#5a7d3c}.wrong{border-left-color:#9b2c2c}' +
       '@media print{body{background:#fff}}</style></head><body>' +
-      '<h1>☕ এক কাপ ইতিহাস কুইজ — রিপোর্ট</h1>' +
+      '<h1>☕ প্রত্নালাপ কুইজ — রিপোর্ট</h1>' +
       '<p class="meta">তারিখ: ' + esc(now.toLocaleString('bn-BD')) + '<br>' +
       'বিভাগ: ' + esc(catLabel) + ' · মোড: ' +
       (settings.mode === 'exam' ? 'পরীক্ষা' : 'অনুশীলন') +
@@ -868,8 +868,8 @@
       ' (' + bn(pct) + '%)</b> · ⭐ ' + bn(state.points) + ' পয়েন্ট · 🔥 সেরা ধারা: ' +
       bn(state.bestStreak) + ' · মোট সময়: ' + fmtTime(elapsed) + '</p>' +
       rows +
-      '<p class="meta">উৎস: <a href="https://pratnalap.blogspot.com/p/quiz.html">এক কাপ ইতিহাস — কুইজ</a>' +
-      ' · প্রশ্ন ব্যাংক: github.com/easinarafat81/ekkapitihas-quiz-bank · widget v' + VERSION + '</p>' +
+      '<p class="meta">উৎস: <a href="https://pratnalap.blogspot.com/p/quiz.html">প্রত্নালাপ — কুইজ</a>' +
+      ' · প্রশ্ন ব্যাংক: github.com/easinarafat81/pratnalap-quiz-bank · widget v' + VERSION + '</p>' +
       '</body></html>';
     downloadBlob(new Blob([html], { type: 'text/html;charset=utf-8' }),
       'ekkap-quiz-report-' + stamp() + '.html');
