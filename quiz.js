@@ -1,4 +1,4 @@
-/* এক কাপ ইতিহাস — history quiz widget v3.0.0 (premium archive edition)
+/* এক কাপ ইতিহাস — history quiz widget v3.1.0 (premium archive edition)
    Archive / manuscript / old-paper design. Features: category, count,
    difficulty, mode (practice|exam), per-question timer, points + time
    bonus, streaks, lifelines (50:50, +15s), daily challenge (seeded),
@@ -27,7 +27,7 @@
 (function () {
   'use strict';
   var BANK_URL = 'https://cdn.jsdelivr.net/gh/easinarafat81/ekkapitihas-quiz-bank@main/questions.json';
-  var VERSION = '3.0.0';
+  var VERSION = '3.1.0';
   var LETTERS = ['ক', 'খ', 'গ', 'ঘ'];
   var ACHIEVEMENTS = {
     first: { icon: '📜', label: 'প্রথম নথি — প্রথম কুইজ শেষ' },
@@ -43,8 +43,8 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function bn(n) {
-    return String(n).replace(/[0-9]/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; });
+  function sourceHTML(q) {     if (!q || !q.sourceUrl) return '';     var label = q.sourceTitle ? '📖 মূল লেখা: ' + esc(q.sourceTitle) : '📖 মূল লেখাটি পড়ুন';     return '<p class="ekkap-quiz-source"><a href="' + esc(q.sourceUrl) + '" target="_blank" rel="noopener">' + label + ' ↗</a></p>';   }   function bn(n) {
+    function bn(n) { return String(n).replace(/[0-9]/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; });
   }
   function fmtTime(totalSeconds) {
     var s = Math.max(0, Math.round(totalSeconds));
@@ -758,7 +758,7 @@
       bn(state.records.length) + ' (' + bn(pct) + '%) · ⭐ ' + bn(state.points) +
       ' পয়েন্ট\nবিভাগ: ' + catLabel + ' · মোড: ' +
       (settings.mode === 'exam' ? 'পরীক্ষা' : 'অনুশীলন') +
-      '\nখেলুন: https://ekkapitihas.blogspot.com/p/quiz.html';
+      '\nখেলুন: https://pratnalap.blogspot.com/p/quiz.html';
   }
   function copyResult(root, settings, state, pct, catLabel) {
     var text = resultText(settings, state, pct, catLabel);
@@ -830,7 +830,7 @@
     ctx.fillText('বিভাগ: ' + catLabel + ' · ' +
       (settings.mode === 'exam' ? 'পরীক্ষা' : 'অনুশীলন') + ' মোড', 560, 495);
     ctx.font = '26px Georgia, serif';
-    ctx.fillText('ekkapitihas.blogspot.com/p/quiz.html', 560, 548);
+    ctx.fillText('pratnalap.blogspot.com/p/quiz.html', 560, 548);
     canvas.toBlob(function (blob) {
       if (blob) downloadBlob(blob, 'ekkap-quiz-card-' + stamp() + '.png');
     }, 'image/png');
@@ -847,7 +847,7 @@
           : '❌ আপনার উত্তর: ' + esc(r.question.options[r.picked])) + '</p>' +
         (r.correct ? '' : '<p>সঠিক উত্তর: <b>' +
           esc(r.question.options[r.question.answerIndex]) + '</b></p>') +
-        '<p>' + esc(r.question.explanation || '') + '</p>' +
+        '<p>' + esc(r.question.explanation || '') + '</p>' + sourceHTML(r.question) +
         '<p class="meta">' + esc(r.question.category) + ' · ' +
         esc(r.question.difficulty || '') + ' · সময়: ' + bn(r.seconds) + ' সেকেন্ড</p></div>';
     }).join('');
@@ -868,7 +868,7 @@
       ' (' + bn(pct) + '%)</b> · ⭐ ' + bn(state.points) + ' পয়েন্ট · 🔥 সেরা ধারা: ' +
       bn(state.bestStreak) + ' · মোট সময়: ' + fmtTime(elapsed) + '</p>' +
       rows +
-      '<p class="meta">উৎস: <a href="https://ekkapitihas.blogspot.com/p/quiz.html">এক কাপ ইতিহাস — কুইজ</a>' +
+      '<p class="meta">উৎস: <a href="https://pratnalap.blogspot.com/p/quiz.html">এক কাপ ইতিহাস — কুইজ</a>' +
       ' · প্রশ্ন ব্যাংক: github.com/easinarafat81/ekkapitihas-quiz-bank · widget v' + VERSION + '</p>' +
       '</body></html>';
     downloadBlob(new Blob([html], { type: 'text/html;charset=utf-8' }),
