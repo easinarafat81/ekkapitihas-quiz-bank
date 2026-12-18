@@ -43,7 +43,7 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function sourceHTML(q) {     if (!q || !q.sourceUrl) return '';     var label = q.sourceTitle ? '📖 মূল লেখা: ' + esc(q.sourceTitle) : '📖 মূল লেখাটি পড়ুন';     return '<p class="ekkap-quiz-source"><a href="' + esc(q.sourceUrl) + '" target="_blank" rel="noopener">' + label + ' ↗</a></p>';   }   function bn(n) {
+  function sourceHTML(q) {     if (!q || !q.sourceUrl) return '';     var label = q.sourceTitle ? '📖 মূল লেখা: ' + esc(q.sourceTitle) : '📖 মূল লেখাটি পড়ুন';     return '<p class="ekkap-quiz-source"><a href="' + esc(q.sourceUrl) + '" target="_blank" rel="noopener">' + label + ' ↗</a></p>';   }   f
     function bn(n) { return String(n).replace(/[0-9]/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; });
   }
   function fmtTime(totalSeconds) {
