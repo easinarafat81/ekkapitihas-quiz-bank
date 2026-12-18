@@ -553,7 +553,7 @@
         (record.timedOut ? '⏰ সময় শেষ! সঠিক উত্তর: <b>' + esc(q.options[q.answerIndex]) + '</b>। '
           : record.correct ? '✅ সঠিক উত্তর! +' + bn(record.points) + ' পয়েন্ট। '
           : '❌ সঠিক উত্তর: <b>' + esc(q.options[q.answerIndex]) + '</b>। ') +
-        esc(q.explanation || '');
+        esc(q.explanation || '') + sourceHTML(q);
       var actions = root.querySelector('.ek-actions');
       actions.innerHTML = '';
       var next = document.createElement('button');
@@ -695,7 +695,7 @@
               : '❌ আপনার উত্তর: ' + esc(r.question.options[r.picked])) +
             (r.correct ? '' : '<br>সঠিক উত্তর: <b>' +
               esc(r.question.options[r.question.answerIndex]) + '</b>') +
-            '<br>' + esc(r.question.explanation || '') +
+            '<br>' + esc(r.question.explanation || '') + sourceHTML(r.question) +
             '<br><small>' + esc(r.question.category) + ' · সময়: ' +
             bn(r.seconds) + ' সেকেন্ড</small></div>';
         }).join('');
