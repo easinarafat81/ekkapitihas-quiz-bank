@@ -190,9 +190,9 @@
   }
   function headerHTML() {
     return '<div class="ek-seal">প্রত্নালাপ<br>ইতিহাস<br>আর্কাইভ</div>' +
-      '<div class="ek-head"><h3>🏺 প্রত্নালাপ কুইজ</h3>' +
+      '<div class="ek-head"><h3>🏺 কুইজ সাজান</h3>' +
       '<div class="ek-orn">❦ ─── ❦</div>' +
-      '<div class="ek-catalog">Archive · Manuscript Quiz · Est. ২০২৬</div></div>' +
+      '<div class="ek-catalog">প্রতিটি প্রশ্নের উত্তরে মূল লেখার লিংক</div></div>' +
       '<div class="ek-tools">' +
       '<button type="button" class="ek-tool" data-tool="sound" title="শব্দ চালু/বন্ধ">' +
       (prefs.sound ? '🔊 শব্দ' : '🔇 শব্দ') + '</button>' +
