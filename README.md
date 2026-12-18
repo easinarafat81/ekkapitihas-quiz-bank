@@ -1,8 +1,8 @@
-# ☕ এক কাপ ইতিহাস — Quiz Bank
+# ☕ প্রত্নালাপ — Quiz Bank
 
-Static history quiz system for **এক কাপ ইতিহাস**. The question bank lives in this GitHub repository as JSON and is served to readers through the **jsDelivr CDN**.
+Static history quiz system for **প্রত্নালাপ**. The question bank lives in this GitHub repository as JSON and is served to readers through the **jsDelivr CDN**.
 
-Live quiz page: https://ekkapitihas.blogspot.com/p/quiz.html
+Live quiz page: https://pratnalap.blogspot.com/p/quiz.html
 
 - ✅ Question bank: [`questions.json`](questions.json)
 - ✅ Premium archive widget: [`quiz.js`](quiz.js) (v3.0.0)
@@ -12,7 +12,7 @@ Live quiz page: https://ekkapitihas.blogspot.com/p/quiz.html
 
 ## Premium archive design
 
-The widget looks like a page from an archive manuscript: aged-paper gradient with ruled lines and foxing stains, double gold inner border, corner flourishes (❦), a rotated red archive seal (এক কাপ ইতিহাস আর্কাইভ), catalogue line, serif display type, wax-seal option letters (ক খ গ ঘ), a stamped “✓ সঠিক” mark on correct answers, and a certificate-style result with an animated score ring. A 🌙 রাত toggle switches to a dark “night archive” palette; অ+ enlarges text; 🔊 toggles soft sound effects. All of it is driven by design tokens (below), and `prefers-reduced-motion` is respected.
+The widget looks like a page from an archive manuscript: aged-paper gradient with ruled lines and foxing stains, double gold inner border, corner flourishes (❦), a rotated red archive seal (প্রত্নালাপ আর্কাইভ), catalogue line, serif display type, wax-seal option letters (ক খ গ ঘ), a stamped “✓ সঠিক” mark on correct answers, and a certificate-style result with an animated score ring. A 🌙 রাত toggle switches to a dark “night archive” palette; অ+ enlarges text; 🔊 toggles soft sound effects. All of it is driven by design tokens (below), and `prefers-reduced-motion` is respected.
 
 ## Features (widget v3)
 
@@ -44,16 +44,16 @@ At the end:
 
 | File | URL |
 | --- | --- |
-| Question bank | `https://cdn.jsdelivr.net/gh/easinarafat81/ekkapitihas-quiz-bank@main/questions.json` |
-| Quiz widget | `https://cdn.jsdelivr.net/gh/easinarafat81/ekkapitihas-quiz-bank@main/quiz.js` |
+| Question bank | `https://cdn.jsdelivr.net/gh/easinarafat81/pratnalap-quiz-bank@main/questions.json` |
+| Quiz widget | `https://cdn.jsdelivr.net/gh/easinarafat81/pratnalap-quiz-bank@main/quiz.js` |
 
-> Note: jsDelivr caches branch (`@main`) files and can briefly serve a stale widget after a commit. The live page therefore pins the widget to a commit (e.g. `@c3716e6/quiz.js`), which is immutable; the question bank still loads from `@main`, so new questions flow in without editing the page. Purge with `https://purge.jsdelivr.net/gh/easinarafat81/ekkapitihas-quiz-bank@main/questions.json` if a new question must appear at once.
+> Note: jsDelivr caches branch (`@main`) files and can briefly serve a stale widget after a commit. The live page therefore pins the widget to a commit (e.g. `@c3716e6/quiz.js`), which is immutable; the question bank still loads from `@main`, so new questions flow in without editing the page. Purge with `https://purge.jsdelivr.net/gh/easinarafat81/pratnalap-quiz-bank@main/questions.json` if a new question must appear at once.
 
 ## Use it in a post or page (theme untouched)
 
 ```html
 <div id="ekkap-quiz" data-count="10" data-mode="practice" data-timer="30"></div>
-<script src="https://cdn.jsdelivr.net/gh/easinarafat81/ekkapitihas-quiz-bank@c3716e6/quiz.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/easinarafat81/pratnalap-quiz-bank@c3716e6/quiz.js" defer></script>
 ```
 
 Optional attributes (pre-select the setup screen; readers can change them; last choices are remembered):
