@@ -35,7 +35,7 @@
     streak5: { icon: '🔥', label: 'ধারাবাহিক আগুন — টানা ৫টি সঠিক' },
     speedster: { icon: '⚡', label: 'দ্রুত লেখক — দ্রুত ও নির্ভুল' },
     scholar: { icon: '🏺', label: 'আর্কাইভ পণ্ডিত — মোট ২৫টি সঠিক উত্তর' },
-    daily: { icon: '☕', label: 'দৈনিক আড্ডা — আজকের চ্যালেঞ্জ শেষ' }
+    daily: { icon: '🏺', label: 'দৈনিক আড্ডা — আজকের চ্যালেঞ্জ শেষ' }
   };
 
   function esc(s) {
@@ -190,7 +190,7 @@
   }
   function headerHTML() {
     return '<div class="ek-seal">প্রত্নালাপ<br>ইতিহাস<br>আর্কাইভ</div>' +
-      '<div class="ek-head"><h3>☕ প্রত্নালাপ কুইজ</h3>' +
+      '<div class="ek-head"><h3>🏺 প্রত্নালাপ কুইজ</h3>' +
       '<div class="ek-orn">❦ ─── ❦</div>' +
       '<div class="ek-catalog">Archive · Manuscript Quiz · Est. ২০২৬</div></div>' +
       '<div class="ek-tools">' +
@@ -299,7 +299,7 @@
       '<div class="ek-note">সঠিক উত্তরে ১০০ পয়েন্ট, দ্রুত উত্তর ও টানা সঠিক উত্তরে বোনাস। লাইফলাইন: ৫০:৫০ ও +১৫ সেকেন্ড (প্রতিটি একবার)। কীবোর্ডে ১–৪ চাপলেও উত্তর দেওয়া যাবে। মাঝপথে রিলোড হলেও অগ্রগতি এই ব্রাউজারে হালকা ক্যাশে থেকে যাবে। কোনো লিডারবোর্ড নেই।</div>' +
       '<div class="ek-actions">' +
       '<button type="button" class="ek-btn ek-start">কুইজ শুরু করুন ▶</button>' +
-      '<button type="button" class="ek-btn-ghost ek-daily">☕ আজকের চ্যালেঞ্জ (৫টি প্রশ্ন)' +
+      '<button type="button" class="ek-btn-ghost ek-daily">🏺 আজকের চ্যালেঞ্জ (৫টি প্রশ্ন)' +
       (dailyDone ? ' ✓ আজ শেষ' : '') + '</button></div>';
     bindTools(root);
     if (saved) {
@@ -460,7 +460,7 @@
       root.innerHTML = headerHTML() +
         '<div class="ek-meta"><span>প্রশ্ন ' + bn(state.index + 1) + ' / ' +
         bn(questions.length) + ' · ' + esc(q.category) +
-        (settings.daily ? ' · ☕ আজকের চ্যালেঞ্জ' : '') +
+        (settings.daily ? ' · 🏺 আজকের চ্যালেঞ্জ' : '') +
         (settings.mode === 'practice'
           ? ' · ⭐ ' + bn(state.points) + ' পয়েন্ট' +
             (state.streak > 1 ? ' · 🔥 টানা ' + bn(state.streak) : '')
@@ -664,7 +664,7 @@
         '<div class="ek-note">' +
         (pct === 100 ? 'অসাধারণ! পাণ্ডুলিপির প্রতিটি পাতা নির্ভুল। 👑'
           : pct >= 50 ? 'ভালো করেছেন! আর্কাইভের আরও পাতা উল্টে দেখুন। 📚'
-          : 'চেষ্টা চালিয়ে যান — ইতিহাসের আরও এক কাপ হোক! ☕') + '</div>' +
+          : 'চেষ্টা চালিয়ে যান — প্রত্নালাপের আরও গল্প হোক! 🏺') + '</div>' +
         (unlocked.length ? '<div class="ek-note">🎖️ নতুন অর্জন: ' + unlocked.map(function (id) {
           return ACHIEVEMENTS[id].icon + ' ' + esc(ACHIEVEMENTS[id].label);
         }).join(' · ') + '</div>' : '') +
@@ -754,7 +754,7 @@
   }
 
   function resultText(settings, state, pct, catLabel) {
-    return '☕ প্রত্নালাপ কুইজ\nস্কোর: ' + bn(state.score) + '/' +
+    return '🏺 প্রত্নালাপ কুইজ\nস্কোর: ' + bn(state.score) + '/' +
       bn(state.records.length) + ' (' + bn(pct) + '%) · ⭐ ' + bn(state.points) +
       ' পয়েন্ট\nবিভাগ: ' + catLabel + ' · মোড: ' +
       (settings.mode === 'exam' ? 'পরীক্ষা' : 'অনুশীলন') +
@@ -818,7 +818,7 @@
     ctx.fillText('ইতিহাস', 1020, 172);
     ctx.fillStyle = '#2b2118';
     ctx.font = 'bold 58px Georgia, serif';
-    ctx.fillText('☕ প্রত্নালাপ কুইজ', 560, 150);
+    ctx.fillText('🏺 প্রত্নালাপ কুইজ', 560, 150);
     ctx.fillStyle = '#b08d57'; ctx.font = '34px Georgia, serif';
     ctx.fillText('❦ ─── ❦', 560, 205);
     ctx.fillStyle = '#2b2118'; ctx.font = 'bold 120px Georgia, serif';
@@ -859,7 +859,7 @@
       '.q{background:rgba(255,252,244,.88);border:1px solid #c9b896;border-left:5px solid #b08d57;border-radius:6px 14px 6px 14px;padding:12px 16px;margin:12px 0}' +
       '.right{border-left-color:#5a7d3c}.wrong{border-left-color:#9b2c2c}' +
       '@media print{body{background:#fff}}</style></head><body>' +
-      '<h1>☕ প্রত্নালাপ কুইজ — রিপোর্ট</h1>' +
+      '<h1>🏺 প্রত্নালাপ কুইজ — রিপোর্ট</h1>' +
       '<p class="meta">তারিখ: ' + esc(now.toLocaleString('bn-BD')) + '<br>' +
       'বিভাগ: ' + esc(catLabel) + ' · মোড: ' +
       (settings.mode === 'exam' ? 'পরীক্ষা' : 'অনুশীলন') +
