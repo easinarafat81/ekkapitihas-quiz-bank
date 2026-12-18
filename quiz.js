@@ -814,7 +814,7 @@
     ctx.beginPath(); ctx.arc(1020, 150, 60, 0, Math.PI * 2); ctx.stroke();
     ctx.fillStyle = '#9b2c2c'; ctx.textAlign = 'center';
     ctx.font = 'bold 24px Georgia, serif';
-    ctx.fillText('এক কাপ', 1020, 140);
+    ctx.fillText('প্রত্নালাপ', 1020, 140);
     ctx.fillText('ইতিহাস', 1020, 172);
     ctx.fillStyle = '#2b2118';
     ctx.font = 'bold 58px Georgia, serif';
